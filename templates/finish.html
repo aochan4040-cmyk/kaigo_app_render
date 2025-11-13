@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<title>作業完了登録</title>
+</head>
+<body>
+<h2>訪問介護 作業完了</h2>
+
+{% if record %}
+  作業者ID: {{ record.worker_id }}<br>
+  作業者名: {{ worker_name }}<br>
+  利用者ID: {{ record.user_id }}<br>
+  利用者名: {{ user_name }}<br>
+  注意事項: {{ user_note }}<br>
+  作業開始時刻: {{ record.start_time }}<br><br>
+  
+  <form method="post">
+    {% for i in range(1, 21) %}
+      <input type="checkbox" name="item{{i}}">作業項目{{i}}<br>
+    {% endfor %}
+
+    {% for i in range(1, 6) %}
+      メモ{{i}}:<input type="text" name="memo{{i}}"><br>
+    {% endfor %}
+
+    血圧（上）:<input type="number" name="bp1"><br>
+    血圧（下）:<input type="number" name="bp2"><br>
+    体重:<input type="number" name="weight" step="0.1"><br>
+    体温:<input type="number" name="temp" step="0.1"><br>
+    
+    <input type="hidden" name="worker_id" value="{{ record.worker_id }}">
+    <button type="submit" name="action" value="complete">作業完了を登録</button>
+  </form>
+
+{% else %}
+  <form method="post">
+    作業者ID: <input type="text" name="worker_id"><br>
+    <button type="submit">未完了作業を取得</button>
+  </form>
+  <p>未完了の作業がありません。</p>
+{% endif %}
+</body>
+</html>

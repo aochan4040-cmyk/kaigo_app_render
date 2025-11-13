@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<title>作業開始登録</title>
+</head>
+<body>
+<h2>訪問介護 作業開始</h2>
+<form method="post">
+  作業者ID: <input type="text" name="worker_id" value="{{ request.form.worker_id }}"><br>
+  {% if worker_name %}
+    作業者名: {{ worker_name }}<br>
+  {% endif %}
+
+  利用者ID: <input type="text" name="user_id" value="{{ request.form.user_id }}"><br>
+  {% if user_name %}
+    利用者名: {{ user_name }}<br>
+    注意事項: {{ user_note }}<br>
+  {% endif %}
+
+  <button type="submit" name="action" value="lookup">情報表示</button>
+  <button type="submit" name="action" value="start_work">作業開始</button>
+</form>
+</body>
+</html>
