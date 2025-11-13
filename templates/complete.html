@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<title>作業完了</title>
+<style>
+    body { font-size: 24px; text-align: center; margin-top: 50px; }
+</style>
+<script>
+  window.onload = function() {
+    setTimeout(function() {
+      window.location.href = "{{ redirect_url }}";
+    }, 3000); // 3秒後に作業開始画面に戻る
+  };
+</script>
+</head>
+<body>
+  <h2>作業完了を登録しました！</h2>
+  <p>3秒後に作業開始画面に戻ります...</p>
+</body>
+</html>
